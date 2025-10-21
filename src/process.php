@@ -1,44 +1,43 @@
 <?php
-// Перевіряємо, чи був запит методом POST (тобто чи була форма відправлена) [cite: 139]
+require __DIR__ . '/../vendor/autoload.php';
+use Respect\Validation\Validator as v;
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // 1. Отримання даних з масиву $_POST. 
-    // Оператор ?? '' підставляє порожній рядок, якщо ключ відсутній (для уникнення помилок) [cite: 130, 140, 141]
-    $name = $_POST['name'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $errors = []; // Масив для збору помилок [cite: 142]
+ 
+    $name = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $errors = [];
 
-    // 2. Валідація (Перевірка даних) [cite: 144]
 
-    // Валідація Ім'я: перевірка, чи не порожнє поле після видалення пробілів (trim()) [cite: 131, 146]
-    if (trim($name) === '') {
-        $errors[] = "Поле 'Ім'я' не може бути порожнім."; [cite: 151]
+    // !!! ЦЕ МІСЦЕ, ДЕ ТИ ЗАМІНЮЄШ СТАРУ ЛОГІКУ !!!
+
+    // НОВА ЛОГІКА: Перевірка, що ім'я - це рядок і він не порожній
+    if (!v::stringType()->notEmpty()->validate($name)) {
+        $errors[] = "Поле 'Ім'я' не може бути порожнім.";
     }
 
-    // Валідація Email: перевірка формату за допомогою filter_var() [cite: 131, 152]
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Введіть коректний email."; [cite: 153]
+    // НОВА ЛОГІКА: Перевірка коректності email
+    if (!v::email()->validate($email)) {
+        $errors[] = "Введіть коректний email.";
     }
 
-    // 3. Обробка результатів
-    
-    // Якщо в масиві $errors є елементи (тобто виникли помилки) [cite: 167]
-    if ($errors) {
-        echo "<p class='error'>Виникли помилки:</p><ul>"; [cite: 168]
-        // Виводимо кожну помилку, екрануючи її для безпеки [cite: 169]
-        foreach ($errors as $err) {
-            echo "<li>" . htmlspecialchars($err) . "</li>";
-        }
-        echo "</ul><a href='form.html'>Назад до форми</a>"; [cite: 170]
-    } 
-    // Якщо помилок немає (дані валідні) [cite: 164]
-    else {
-        // Виводимо повідомлення подяки, обов'язково екрануючи введені користувачем дані [cite: 133, 171]
-        echo "<p>Дякуємо, <b>" . htmlspecialchars($name) . "</b>!</p>";
-        echo "<p>Ми зв'яжемося з вами на <b>" . htmlspecialchars($email) . "</b>.</p>";
-    }
+    // ----------------------------------------------------
+    
+    if ($errors) {
+        echo "<p class='error'>Виникли помилки:</p><ul>";
+        foreach ($errors as $err) {
+            echo "<li>" . htmlspecialchars($err) . "</li>";
+        }
+        // Примітка: змінено посилання назад на коректний шлях
+        echo "</ul><a href='../public/form.html'>Назад до форми</a>";
+    } 
+    else {
+        echo "<p>Дякуємо, <b>" . htmlspecialchars($name) . "</b>!</p>";
+        echo "<p>Ми зв'яжемося з вами на <b>" . htmlspecialchars($email) . "</b>.</p>";
+    }
 } 
-// Якщо файл відкрито напряму (не методом POST) [cite: 176]
 else {
-    echo "Будь ласка, відкрийте <a href='form.html'>форму</a>"; [cite: 134, 178]
+    // Примітка: змінено посилання назад на коректний шлях
+    echo "Будь ласка, відкрийте <a href='../public/form.html'>форму</a>";
 }
 ?>

@@ -1,0 +1,17 @@
+{
+    "name": "hp250g7/lab14_forms",
+    "autoload": {
+        "psr-4": {
+            "Hp250g7\\Lab14Forms\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "vikbogomazyuk",
+            "email": "vikbogomazyuk@gmail.com"
+        }
+    ],
+    "require": {
+        "respect/validation": "^2.4"
+    }
+}
